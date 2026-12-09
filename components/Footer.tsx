@@ -31,6 +31,16 @@ export default function Footer() {
       <p className="copyright">
         © 2026 绛洢Jin_ · SpRing <span className="motto">｜ 于尘世灰烬中，欢愉是唯一不灭的星火</span>
       </p>
+      <p className="copyright" style={{ marginTop: "0.4rem", fontSize: "0.85em", opacity: 0.78 }}>
+        <a
+          href="https://beian.miit.gov.cn/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: "inherit", textDecoration: "none" }}
+        >
+          鲁ICP备19054621号
+        </a>
+      </p>
     </footer>
   );
 }
