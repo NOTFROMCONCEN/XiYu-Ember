@@ -1,9 +1,16 @@
-"use client";
-
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CursorGlow from "@/components/CursorGlow";
+import Reveal from "@/components/Reveal";
+import { BILIBILI_URL } from "@/lib/constants";
+import "./explore.css";
 
-const BILIBILI_URL = "https://space.bilibili.com/87874065";
+export const metadata: Metadata = {
+  title: "走进绛洢 | 绛洢Jin_ 官方网站",
+  description:
+    "从星火燃起的地方踏入，发现「绛洢Jin_」的完整世界——档案、影像、直播之约与棉花糖互动空间。",
+};
 
 const exploreItems = [
   {
@@ -59,220 +66,53 @@ export default function ExplorePage() {
       <main className="explore-page">
         <div className="explore-container">
           <div className="explore-header">
-            <h1 className="explore-title">走进绛洢</h1>
-            <p className="explore-subtitle">
-              从星火燃起的地方踏入，发现「绛洢Jin_」的完整世界。档案、影像、之约与棉花糖，都在这里等你。
-            </p>
+            <Reveal from="up">
+              <h1 className="explore-title">走进绛洢</h1>
+              <p className="explore-subtitle">
+                从星火燃起的地方踏入，发现「绛洢Jin_」的完整世界。档案、影像、之约与棉花糖，都在这里等你。
+              </p>
+            </Reveal>
           </div>
 
           <div className="explore-sections">
-            {exploreItems.map((item) => (
-              <div key={item.title} className="explore-card">
-                <div className="card-header">
-                  <div className="card-icon">
-                    <i className={`fas ${item.icon}`}></i>
+            {exploreItems.map((item, i) => (
+              <Reveal key={item.title} from="up" delay={i * 90}>
+                <div className="explore-card">
+                  <div className="card-header">
+                    <div className="card-icon">
+                      <i className={`fas ${item.icon}`}></i>
+                    </div>
+                    <h2 className="card-title">{item.title}</h2>
                   </div>
-                  <h2 className="card-title">{item.title}</h2>
+                  <div className="card-text">
+                    <p>{item.desc}</p>
+                    <ul className="feature-list">
+                      {item.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-                <div className="card-text">
-                  <p>{item.desc}</p>
-                  <ul className="feature-list">
-                    {item.features.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="cta-section">
-            <h2 className="cta-title">准备好点亮你的星火了吗？</h2>
-            <p className="cta-text">于尘世灰烬中，欢愉是唯一不灭的星火 —— 立即前往 B 站关注绛洢Jin_</p>
-            <a href={BILIBILI_URL} target="_blank" rel="noopener noreferrer" className="cta-btn">
-              前往 B 站关注
-            </a>
-          </div>
+          <Reveal from="up">
+            <div className="cta-section">
+              <h2 className="cta-title">准备好点亮你的星火了吗？</h2>
+              <p className="cta-text">
+                于尘世灰烬中，欢愉是唯一不灭的星火 —— 立即前往 B 站关注绛洢Jin_
+              </p>
+              <CursorGlow className="cta-glow-wrap">
+                <a href={BILIBILI_URL} target="_blank" rel="noopener noreferrer" className="cta-btn">
+                  前往 B 站关注
+                </a>
+              </CursorGlow>
+            </div>
+          </Reveal>
         </div>
       </main>
       <Footer />
-
-      <style jsx>{`
-        .explore-page {
-          background-color: #0d0a08;
-          color: #f2e9de;
-          font-family: 'Noto Sans SC', sans-serif;
-          min-height: 100vh;
-          padding-top: 80px;
-          position: relative;
-        }
-        .explore-container {
-          max-width: 1200px;
-          margin: 60px auto;
-          padding: 0 20px;
-        }
-        .explore-header {
-          text-align: center;
-          margin-bottom: 80px;
-        }
-        .explore-title {
-          font-family: 'Noto Serif SC', serif;
-          font-size: 3.5em;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          background: linear-gradient(115deg, #f5d78e 10%, #e8b64c 45%, #e8505b 90%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          -webkit-text-fill-color: transparent;
-          filter: drop-shadow(0 0 24px rgba(192, 44, 58, 0.4));
-          margin-bottom: 20px;
-        }
-        .explore-subtitle {
-          font-family: 'Noto Sans SC', sans-serif;
-          color: #bdaa97;
-          font-size: 1.3em;
-          max-width: 640px;
-          margin: 0 auto;
-          line-height: 1.7;
-        }
-        .explore-sections {
-          display: grid;
-          gap: 40px;
-          margin-bottom: 80px;
-        }
-        .explore-card {
-          background: rgba(34, 24, 16, 0.55);
-          backdrop-filter: blur(20px);
-          border: 1px solid rgba(232, 182, 76, 0.14);
-          border-radius: 25px;
-          padding: 40px;
-          position: relative;
-          overflow: hidden;
-          transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-        }
-        .explore-card:hover {
-          transform: translateY(-5px);
-          border-color: rgba(232, 182, 76, 0.35);
-          box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 28px rgba(192, 44, 58, 0.12);
-        }
-        .explore-card::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 4px;
-          background: linear-gradient(90deg, #e8b64c, #c02c3a, #ff7a45);
-        }
-        .card-header {
-          display: flex;
-          align-items: center;
-          gap: 20px;
-          margin-bottom: 20px;
-        }
-        .card-icon {
-          width: 60px;
-          height: 60px;
-          border-radius: 16px;
-          background: linear-gradient(135deg, #e8b64c, #c02c3a);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 28px;
-          color: #fff7ee;
-          box-shadow: 0 10px 30px rgba(192, 44, 58, 0.35);
-          flex-shrink: 0;
-        }
-        .card-title {
-          font-family: 'Noto Serif SC', serif;
-          font-size: 1.8em;
-          font-weight: 700;
-          color: #f5d78e;
-          margin: 0;
-        }
-        .card-text {
-          color: #bdaa97;
-          line-height: 1.8;
-          font-size: 1.1em;
-        }
-        .card-text p {
-          margin-bottom: 16px;
-        }
-        .feature-list {
-          list-style: none;
-          padding: 0;
-          margin: 20px 0 0;
-        }
-        .feature-list li {
-          padding: 10px 0;
-          padding-left: 30px;
-          position: relative;
-          color: #cdbba6;
-          border-bottom: 1px solid rgba(232, 182, 76, 0.08);
-        }
-        .feature-list li:last-child {
-          border-bottom: none;
-        }
-        .feature-list li::before {
-          content: '\\f00c';
-          font-family: 'Font Awesome 6 Free';
-          font-weight: 900;
-          position: absolute;
-          left: 0;
-          color: #e8b64c;
-        }
-        .cta-section {
-          text-align: center;
-          padding: 60px 40px;
-          background: rgba(34, 24, 16, 0.4);
-          border-radius: 25px;
-          border: 1px solid rgba(232, 182, 76, 0.14);
-          margin-top: 40px;
-        }
-        .cta-title {
-          font-family: 'Noto Serif SC', serif;
-          font-size: 2em;
-          font-weight: 700;
-          color: #f2e9de;
-          margin-bottom: 20px;
-        }
-        .cta-text {
-          color: #bdaa97;
-          margin-bottom: 30px;
-          font-size: 1.1em;
-        }
-        .cta-btn {
-          display: inline-block;
-          background: linear-gradient(135deg, #c02c3a, #9e2130);
-          color: #fff7ee;
-          padding: 16px 40px;
-          border-radius: 50px;
-          text-decoration: none;
-          font-size: 1.1em;
-          font-weight: 600;
-          border: 1px solid rgba(255, 168, 150, 0.35);
-          box-shadow: 0 10px 30px rgba(192, 44, 58, 0.4);
-          transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .cta-btn:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 15px 44px rgba(232, 80, 91, 0.5);
-        }
-        @media (max-width: 768px) {
-          .explore-title {
-            font-size: 2.5em;
-          }
-          .explore-card {
-            padding: 30px 20px;
-          }
-          .card-title {
-            font-size: 1.5em;
-          }
-          .cta-section {
-            padding: 40px 20px;
-          }
-        }
-      `}</style>
     </>
   );
 }

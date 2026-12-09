@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>栖屿 Ember | 烬燃之岛的现实投影</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+XiaoWei&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         :root {
             --dark-bg: #0d0a0b;
@@ -17,6 +19,17 @@
             --ember-light: #f3e9dc;
             --text-light: #f8f4e9;
             --text-gray: #b8b2a6;
+        }
+
+        /* 键盘可达性：焦点环 */
+        :focus-visible {
+            outline: 2px solid var(--ember-yellow);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        :focus:not(:focus-visible) {
+            outline: none;
         }
 
         * {
@@ -270,6 +283,20 @@
 
         .nav-links a:hover {
             color: var(--ember-yellow);
+        }
+
+        /* 返回主站入口 */
+        .nav-links .back-to-main a {
+            color: var(--ember-yellow);
+            opacity: 0.8;
+        }
+
+        .nav-links .back-to-main a:hover {
+            opacity: 1;
+        }
+
+        .nav-links .back-to-main a::after {
+            display: none;
         }
 
         .nav-links a::after {
@@ -680,6 +707,7 @@
                     <li><a href="#ember">栖屿奥秘</a></li>
                     <li><a href="#rules">入馆须知</a></li>
                     <li><a href="#manifesto">烬燃宣言</a></li>
+                    <li class="back-to-main"><a href="/">← 返回绛洢官网</a></li>
                 </ul>
             </div>
         </nav>

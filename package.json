@@ -1,46 +1,38 @@
 {
-  "name": "qiyu-ember-website",
-  "version": "1.0.0",
-  "description": "栖屿 Ember 轰趴馆官方网站 - 基于 Node.js + Express 构建的高性能个人博客",
-  "main": "server.js",
+  "name": "jiangyi-jin-website",
+  "version": "2.0.0",
+  "description": "虚拟主播「绛洢Jin_」官方网站 - 基于 Next.js 静态导出",
+  "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "export": "next build",
-    "lint": "next lint",
-    "old:start": "node server.js",
-    "old:dev": "nodemon --watch server.js --watch src --ext js,json server.js"
+    "lint": "eslint ."
   },
   "keywords": [
     "website",
-    "blog",
-    "express",
-    "node"
+    "nextjs",
+    "vtuber"
   ],
   "author": "Huameitang",
   "license": "MIT",
-  "type": "module",
   "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
-    "compression": "^1.7.4",
-    "dotenv": "^16.4.7",
-    "express": "^4.18.2",
-    "express-rate-limit": "^7.5.0",
-    "helmet": "^7.1.0",
-    "morgan": "^1.10.0",
     "next": "^16.2.6",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^25.6.2",
     "@types/react": "^19.2.14",
-    "eslint": "^8.57.0",
-    "nodemon": "^3.1.14",
+    "@typescript-eslint/eslint-plugin": "^8.72.0",
+    "@typescript-eslint/parser": "^8.72.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.3",
+    "eslint-plugin-react-hooks": "^5.0.0",
     "prettier": "^3.5.3",
     "typescript": "^6.0.3"
   }

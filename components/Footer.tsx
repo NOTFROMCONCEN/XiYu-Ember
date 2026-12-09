@@ -1,7 +1,6 @@
-"use client";
-
-const BILIBILI_URL = "https://space.bilibili.com/87874065";
-const DOUYIN_URL = "#"; // 抖音主页链接待补充
+import Link from "next/link";
+import BilibiliIcon from "@/components/BilibiliIcon";
+import { BILIBILI_URL, DOUYIN_URL, DANGANLIB_URL } from "@/lib/constants";
 
 export default function Footer() {
   return (
@@ -14,7 +13,7 @@ export default function Footer() {
           className="social-icon"
           title="B站 · 绛洢Jin_"
         >
-          <i className="fab fa-bilibili"></i>
+          <BilibiliIcon />
         </a>
         <a href={DOUYIN_URL} className="social-icon" title="抖音 · 绛洢Jin_">
           <i className="fab fa-tiktok"></i>
@@ -24,9 +23,10 @@ export default function Footer() {
         </a>
       </div>
       <div className="footer-links">
-        <a href="/">首页</a>
-        <a href="/explore">走进绛洢</a>
-        <a href="/danganlib/danganlib.html">档案馆</a>
+        <Link href="/">首页</Link>
+        <Link href="/explore">走进绛洢</Link>
+        <Link href="/about">关于</Link>
+        <a href={DANGANLIB_URL}>档案馆</a>
       </div>
       <p className="copyright">
         © 2026 绛洢Jin_ · SpRing <span className="motto">｜ 于尘世灰烬中，欢愉是唯一不灭的星火</span>

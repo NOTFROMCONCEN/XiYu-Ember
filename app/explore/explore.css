@@ -1,0 +1,271 @@
+/* ============================================
+   走进绛洢 · 探索页样式
+   ============================================ */
+
+.explore-page {
+  background-color: #0d0a08;
+  color: #f2e9de;
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  min-height: 100vh;
+  padding-top: 80px;
+  position: relative;
+}
+
+.explore-container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.explore-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.explore-title {
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  font-size: 3.5em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(115deg, #f5d78e 10%, #e8b64c 45%, #e8505b 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(192, 44, 58, 0.4));
+  margin-bottom: 20px;
+}
+
+.explore-subtitle {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #bdaa97;
+  font-size: 1.3em;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.explore-sections {
+  display: grid;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+/* Reveal 包裹层为 grid item，卡片撑满高度 */
+.explore-sections > .reveal {
+  display: flex;
+}
+
+.explore-sections > .reveal > .explore-card {
+  flex: 1;
+}
+
+.explore-card {
+  position: relative;
+  border-radius: var(--r-lg);
+  padding: 40px;
+  overflow: hidden;
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+  border: 1px solid transparent;
+  /* 双层背景：下层渐变描边，上层炭褐玻璃 */
+  background:
+    linear-gradient(rgba(34, 24, 16, 0.55), rgba(34, 24, 16, 0.55)) padding-box,
+    linear-gradient(
+      135deg,
+      rgba(232, 182, 76, 0.55),
+      rgba(192, 44, 58, 0.45),
+      rgba(232, 182, 76, 0.2)
+    ) border-box;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.explore-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg), 0 0 28px rgba(192, 44, 58, 0.12);
+  background:
+    linear-gradient(rgba(34, 24, 16, 0.72), rgba(34, 24, 16, 0.72)) padding-box,
+    linear-gradient(
+      135deg,
+      rgba(232, 182, 76, 0.95),
+      rgba(232, 80, 91, 0.75),
+      rgba(232, 182, 76, 0.45)
+    ) border-box;
+}
+
+.explore-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e8b64c, #c02c3a, #ff7a45);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--r-md);
+  background: linear-gradient(135deg, #e8b64c, #c02c3a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #fff7ee;
+  box-shadow: var(--shadow-ember);
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #f5d78e;
+  margin: 0;
+}
+
+.card-text {
+  color: #bdaa97;
+  line-height: 1.8;
+  font-size: 1.1em;
+}
+
+.card-text p {
+  margin-bottom: 16px;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+}
+
+.feature-list li {
+  padding: 10px 0;
+  padding-left: 30px;
+  position: relative;
+  color: #cdbba6;
+  border-bottom: 1px solid rgba(232, 182, 76, 0.08);
+}
+
+.feature-list li:last-child {
+  border-bottom: none;
+}
+
+.feature-list li::before {
+  content: '\f00c';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  color: #e8b64c;
+}
+
+.cta-section {
+  text-align: center;
+  padding: 60px 40px;
+  background: rgba(34, 24, 16, 0.4);
+  border-radius: var(--r-lg);
+  border: 1px solid rgba(232, 182, 76, 0.14);
+  margin-top: 40px;
+}
+
+.cta-title {
+  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  font-size: 2em;
+  font-weight: 700;
+  color: #f2e9de;
+  margin-bottom: 20px;
+}
+
+.cta-text {
+  color: #bdaa97;
+  margin-bottom: 30px;
+  font-size: 1.1em;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #c02c3a, #9e2130);
+  color: #fff7ee;
+  padding: 16px 40px;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  font-size: 1.1em;
+  font-weight: 600;
+  border: 1px solid rgba(255, 168, 150, 0.35);
+  box-shadow: var(--shadow-ember);
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    background var(--dur-base) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 光标跟随高光层 */
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    180px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 214, 160, 0.28),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.cta-btn:hover::before {
+  opacity: 1;
+}
+
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 44px rgba(232, 80, 91, 0.5);
+}
+
+/* 光标高光包装层 */
+.cta-glow-wrap {
+  display: inline-block;
+}
+
+.cta-glow-wrap > p {
+  margin: 0;
+}
+
+@media (hover: none) {
+  .cta-btn::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .explore-title {
+    font-size: 2.5em;
+  }
+
+  .explore-card {
+    padding: 30px 20px;
+  }
+
+  .card-title {
+    font-size: 1.5em;
+  }
+
+  .cta-section {
+    padding: 40px 20px;
+  }
+}

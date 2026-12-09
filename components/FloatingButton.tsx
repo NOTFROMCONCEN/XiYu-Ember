@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
+import { BILIBILI_URL } from "@/lib/constants";
 
 export default function FloatingButton() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +26,7 @@ export default function FloatingButton() {
 
   const links = [
     { href: "/explore", label: "走进绛洢的世界" },
-    { href: "https://space.bilibili.com/87874065", label: "绛洢Jin_的B站主页", external: true },
+    { href: BILIBILI_URL, label: "绛洢Jin_的B站主页", external: true },
     { href: "https://sakuraovo.site/", label: "打开博客", external: true },
     { href: "https://see-new-vup.eo.website.nyanon.online/", label: "带我去看别的虚拟主播", external: true },
   ];
@@ -40,14 +42,17 @@ export default function FloatingButton() {
       <div
         className={`modal-overlay ${isOpen ? "active" : ""}`}
         onClick={handleOverlayClick}
+        role={isOpen ? "dialog" : undefined}
+        aria-modal={isOpen ? "true" : undefined}
+        aria-label="发现更多精彩"
       >
         <div className="modal-content">
-          <button className="close-btn" onClick={closeModal}>
+          <button className="close-btn" onClick={closeModal} aria-label="关闭">
             &times;
           </button>
           <p style={{ marginBottom: "8px", fontSize: "1.1em" }}>发现更多精彩</p>
           <p style={{ fontSize: "0.85em", color: "#83705e", marginBottom: "20px" }}>
-            power by 想单推坏女人的话梅糖
+            powered by 想单推坏女人的话梅糖
           </p>
           <div className="modal-buttons">
             {links.map((link) =>
@@ -63,9 +68,9 @@ export default function FloatingButton() {
                   {link.label}
                 </a>
               ) : (
-                <a key={link.href} href={link.href} className="modal-btn" onClick={closeModal}>
+                <Link key={link.href} href={link.href} className="modal-btn" onClick={closeModal}>
                   {link.label}
-                </a>
+                </Link>
               )
             )}
           </div>

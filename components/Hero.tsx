@@ -1,7 +1,10 @@
 "use client";
 
-const BILIBILI_URL = "https://space.bilibili.com/87874065";
-const DOUYIN_URL = "#"; // 抖音主页链接待补充
+import { useEffect, useRef } from "react";
+import BilibiliIcon from "@/components/BilibiliIcon";
+import Reveal from "@/components/Reveal";
+import { BILIBILI_URL, DOUYIN_URL } from "@/lib/constants";
+import { useCursorGlow } from "@/lib/useCursorGlow";
 
 // 火星粒子参数：left(%) / 尺寸(px) / 时长(s) / 延迟(s) / 水平漂移(px)
 const particles = [
@@ -22,45 +25,94 @@ const particles = [
 ];
 
 export default function Hero() {
+  const { ref: glowRef, onPointerMove, onPointerLeave } = useCursorGlow();
+  const particlesRef = useRef<HTMLDivElement | null>(null);
+
+  // 粒子层视差：随光标做小幅整体偏移
+  useEffect(() => {
+    const layer = particlesRef.current;
+    if (!layer) return;
+
+    if (
+      typeof window.matchMedia === "function" &&
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !window.matchMedia("(hover: hover)").matches)
+    ) {
+      return;
+    }
+
+    let frame = 0;
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        layer.style.setProperty("--px", `${(-x * 16).toFixed(2)}px`);
+        layer.style.setProperty("--py", `${(-y * 10).toFixed(2)}px`);
+      });
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
     <section id="home" className="hero">
       {/* 漂浮火星 */}
-      <div className="ember-particles" aria-hidden="true">
+      <div className="ember-particles" aria-hidden="true" ref={particlesRef}>
         {particles.map((p, i) => (
           <span
             key={i}
             className="ember-particle"
-            style={{
-              left: `${p.left}%`,
-              width: `${p.size}px`,
-              height: `${p.size}px`,
-              animationDuration: `${p.duration}s`,
-              animationDelay: `${p.delay}s`,
-              ["--drift" as string]: `${p.drift}px`,
-            }}
+            style={
+              {
+                left: `${p.left}%`,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                animationDuration: `${p.duration}s`,
+                animationDelay: `${p.delay}s`,
+                "--drift": `${p.drift}px`,
+              } as React.CSSProperties
+            }
           />
         ))}
       </div>
 
-      <h1 className="dream-title">绛洢 Jin_</h1>
-      <p className="subtitle">
-        <span className="quote">「于尘世灰烬中，欢愉是唯一不灭的星火。」</span>
-        <span className="tagline">混沌养成系 VUP · SpRing 所属</span>
-      </p>
+      <Reveal from="scale" className="hero-title-wrap">
+        <h1 className="dream-title">绛洢 Jin_</h1>
+      </Reveal>
+      <Reveal from="up" delay={140}>
+        <p className="subtitle">
+          <span className="quote">「于尘世灰烬中，欢愉是唯一不灭的星火。」</span>
+          <span className="tagline">混沌养成系 VUP · SpRing 所属</span>
+        </p>
+      </Reveal>
 
-      <div className="hero-actions">
-        <a
-          href={BILIBILI_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="dream-btn"
+      <Reveal from="up" delay={280} className="hero-actions-wrap">
+        <div
+          className="hero-actions"
+          ref={glowRef}
+          onPointerMove={onPointerMove}
+          onPointerLeave={onPointerLeave}
         >
-          <i className="fab fa-bilibili"></i> B站主页 · 点燃星火
-        </a>
-        <a href={DOUYIN_URL} className="dream-btn ghost">
-          <i className="fab fa-tiktok"></i> 抖音
-        </a>
-      </div>
+          <a
+            href={BILIBILI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="dream-btn"
+          >
+            <BilibiliIcon /> B站主页 · 点燃星火
+          </a>
+          <a href={DOUYIN_URL} className="dream-btn ghost">
+            <i className="fab fa-tiktok"></i> 抖音
+          </a>
+        </div>
+      </Reveal>
 
       {/* 左下角社交按钮 */}
       <div className="social-float-left">
@@ -78,7 +130,7 @@ export default function Hero() {
           className="social-float-btn bilibili"
           title="B站"
         >
-          <i className="fab fa-bilibili"></i>
+          <BilibiliIcon size="20px" />
         </a>
       </div>
     </section>
